@@ -16,3 +16,4 @@ trep/__version__.py
 MANIFEST
 _site/
 
+*.so 

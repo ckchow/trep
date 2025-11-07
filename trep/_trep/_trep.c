@@ -49,10 +49,15 @@ static PyMethodDef CTrepMethods[] = {
     {NULL, NULL, 0, NULL}
 };
 
-#ifndef PyMODINIT_FUNC	/* declarations for DLL import/export */
-#define PyMODINIT_FUNC void
-#endif
-PyMODINIT_FUNC init_trep(void) 
+static struct PyModuleDef _trepmodule = {
+    PyModuleDef_HEAD_INIT,
+    "_trep",
+    "Example module that creates an extension type.",
+    -1,
+    CTrepMethods
+};
+
+PyMODINIT_FUNC PyInit__trep(void) 
 {
     int i;
     PyObject *m;
@@ -95,15 +100,14 @@ PyMODINIT_FUNC init_trep(void)
         if(!custom_types[i].not_generic_new)
             custom_types[i].type->tp_new = PyType_GenericNew;
         if (PyType_Ready(custom_types[i].type) < 0)
-            return;
-    }    
-           
+            return NULL;
+    }
+
     // Initialize module
-    m = Py_InitModule3("_trep", CTrepMethods,
-                       "Example module that creates an extension type.");
+    m = PyModule_Create(&_trepmodule);
 
     if (m == NULL)
-      return;
+      return NULL;
 
     // Import Numpy array interface.
     import_array()
@@ -139,7 +143,7 @@ PyMODINIT_FUNC init_trep(void)
     PyModule_AddIntConstant(m, "SYSTEM_CACHE_DYNAMICS_DERIV2", SYSTEM_CACHE_DYNAMICS_DERIV2);
 
     // Create exceptions
-    ConvergenceError = PyErr_NewException("_trep.ConvergenceError", PyExc_StandardError, NULL);
+    ConvergenceError = PyErr_NewException("_trep.ConvergenceError", PyExc_Exception, NULL);
     PyModule_AddObject(m, "ConvergenceError", ConvergenceError);
 
     // Publish the C API
@@ -147,5 +151,6 @@ PyMODINIT_FUNC init_trep(void)
     if (api != NULL)
         PyModule_AddObject(m, "_C_API", api);
 
+    return m;
 }
 

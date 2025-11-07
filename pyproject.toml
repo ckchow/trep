@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=64", "setuptools-scm>=8", "wheel", "numpy>=2.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trep"
+dynamic = ["version"]
+description = "trep is used to simulate mechanical systems."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    {name = "Elliot Johnson", email = "elliot.r.johnson@gmail.com"}
+]
+license = {text = "GPLv3"}
+urls = {Homepage = "http://murpheylab.github.io/trep/"}
+classifiers = [
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "numpy",
+    "scipy",
+]
+
+[project.optional-dependencies]
+docs = ["sphinx"]
+test = ["pytest>=7.0", "pytest-cov"]
+
+[tool.setuptools]
+zip-safe = false
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["trep*"]
+
+[tool.setuptools.package-data]
+"trep.visual" = ["icons/*.svg"]
+"trep" = ["_trep/*.h"]
+
+[tool.setuptools_scm]
+version_scheme = "post-release"
+local_scheme = "dirty-tag"
+
+[tool.pytest.ini_options]
+testpaths = ["test"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "-v",
+    "--strict-markers",
+    "--strict-config",
+]

@@ -7,7 +7,7 @@ static void dealloc(Input *self)
 {
     Py_CLEAR(self->system);
     Py_CLEAR(self->force);
-    self->ob_type->tp_free((PyObject*)self);
+    Py_TYPE(self)->tp_free((PyObject*)self);
 }
 
 static int init(Input *self, PyObject *args, PyObject *kwds)
@@ -26,8 +26,7 @@ static PyMemberDef members_list[] = {
 };
 
 PyTypeObject InputType = {
-    PyObject_HEAD_INIT(NULL)
-    0,                         /*ob_size*/
+    PyVarObject_HEAD_INIT(NULL, 0)
     "_trep._Input",            /*tp_name*/
     sizeof(Input),             /*tp_basicsize*/
     0,                         /*tp_itemsize*/
@@ -35,7 +34,7 @@ PyTypeObject InputType = {
     0,                         /*tp_print*/
     0,                         /*tp_getattr*/
     0,                         /*tp_setattr*/
-    0,                         /*tp_compare*/
+    0,                         /*tp_reserved*/
     0,                         /*tp_repr*/
     0,                         /*tp_as_number*/
     0,                         /*tp_as_sequence*/

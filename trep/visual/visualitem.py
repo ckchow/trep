@@ -144,8 +144,8 @@ class VisualItem3D(VisualItem):
 
         
     def setOrientation(self, forward, up):
-        up = np.array(up, dtype=np.float)
-        forward = np.array(forward, dtype=np.float)
+        up = np.array(up, dtype=np.float64)
+        forward = np.array(forward, dtype=np.float64)
 
         right = np.cross(up, forward)
         forward = np.cross(right, up)

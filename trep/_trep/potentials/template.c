@@ -38,7 +38,7 @@ static double V_dqdqdq(TemplatePotential *self, Config *q1, Config *q2, Config *
 
 static void dealloc(TemplatePotential *self)
 {
-    ((PyObject*)self)->ob_type->tp_free((PyObject*)self);
+    Py_TYPE((PyObject*)self)->tp_free((PyObject*)self);
 }
 
 static int init(TemplatePotential *self, PyObject *args, PyObject *kwds)
@@ -67,8 +67,7 @@ static PyMemberDef members_list[] = {
 
 extern PyTypeObject PotentialType;
 PyTypeObject TemplatePotentialType = {
-    PyObject_HEAD_INIT(NULL)
-    0,                         /*ob_size*/
+    PyVarObject_HEAD_INIT(NULL, 0)
     "_trep._TemplatePotential", /*tp_name*/
     sizeof(TemplatePotential),  /*tp_basicsize*/
     0,                         /*tp_itemsize*/
@@ -76,7 +75,7 @@ PyTypeObject TemplatePotentialType = {
     0,                         /*tp_print*/
     0,                         /*tp_getattr*/
     0,                         /*tp_setattr*/
-    0,                         /*tp_compare*/
+    0,                         /*tp_reserved*/
     0,                         /*tp_repr*/
     0,                         /*tp_as_number*/
     0,                         /*tp_as_sequence*/

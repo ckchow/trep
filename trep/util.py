@@ -1,5 +1,5 @@
 import inspect
-import _trep
+from . import _trep
 
 def dynamics_indexing_decorator(type_string):
     ## This is a decorator for the dynamic functions in System and
@@ -74,10 +74,10 @@ def dynamics_indexing_decorator(type_string):
         # with the same name and arguments that calls convert_args.
         # Basically a wrapper for our wrapper.
 
-        spec = inspect.getargspec(func)
+        spec = inspect.getfullargspec(func)
         if spec.varargs != None:
             raise TypeError("variable args are not supported")
-        if spec.keywords != None:
+        if spec.varkw != None:
             raise TypeError("keywords are not supported")
         if spec.defaults is None or len(spec.args) != len(spec.defaults)+1:
             raise TypeError("missing default None arguments")
@@ -92,7 +92,7 @@ def dynamics_indexing_decorator(type_string):
         src += "    return convert_args(%s)" % ','.join(spec.args)
 
         context = {'func' : func, 'convert_args' : convert_args}
-        exec src in context
+        exec(src, context)
 
         wrapper = context[func.__name__]
         wrapper.__dict__ = func.__dict__

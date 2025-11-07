@@ -190,7 +190,7 @@ static void dealloc(BodyWrenchForce *self)
     Py_CLEAR(self->frame);
     for(i = 0; i < 6; i++) 
         Py_CLEAR(self->wrench_var[i]);
-    ((PyObject*)self)->ob_type->tp_free((PyObject*)self);
+    Py_TYPE((PyObject*)self)->tp_free((PyObject*)self);
 }
 
 static int init(BodyWrenchForce *self, PyObject *args, PyObject *kwds)
@@ -230,8 +230,7 @@ static PyMemberDef members_list[] = {
 
 extern PyTypeObject ForceType;
 PyTypeObject BodyWrenchForceType = {
-    PyObject_HEAD_INIT(NULL)
-    0,                         /*ob_size*/
+    PyVarObject_HEAD_INIT(NULL, 0)
     "_trep._BodyWrenchForce",  /*tp_name*/
     sizeof(BodyWrenchForce),   /*tp_basicsize*/
     0,                         /*tp_itemsize*/
@@ -239,7 +238,7 @@ PyTypeObject BodyWrenchForceType = {
     0,                         /*tp_print*/
     0,                         /*tp_getattr*/
     0,                         /*tp_setattr*/
-    0,                         /*tp_compare*/
+    0,                         /*tp_reserved*/
     0,                         /*tp_repr*/
     0,                         /*tp_as_number*/
     0,                         /*tp_as_sequence*/

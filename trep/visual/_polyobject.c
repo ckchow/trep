@@ -29,7 +29,7 @@ static void dealloc(PolyObject *self)
     Py_CLEAR(self->vertices);
     Py_CLEAR(self->normals);
     Py_CLEAR(self->triangles);
-    self->ob_type->tp_free((PyObject*)self);
+    Py_TYPE(self)->tp_free((PyObject*)self);
 }
 
 static int init(PolyObject *self, PyObject *args, PyObject *kwds)
@@ -83,8 +83,7 @@ static PyMemberDef members_list[] = {
 };
 
 PyTypeObject PolyObjectType = {
-    PyObject_HEAD_INIT(NULL)
-    0,                         /*ob_size*/
+    PyVarObject_HEAD_INIT(NULL, 0)
     "_polyobject._PolyObject", /*tp_name*/
     sizeof(PolyObject),        /*tp_basicsize*/
     0,                         /*tp_itemsize*/
@@ -92,7 +91,7 @@ PyTypeObject PolyObjectType = {
     0,                         /*tp_print*/
     0,                         /*tp_getattr*/
     0,                         /*tp_setattr*/
-    0,                         /*tp_compare*/
+    0,                         /*tp_reserved*/
     0,                         /*tp_repr*/
     0,                         /*tp_as_number*/
     0,                         /*tp_as_sequence*/
@@ -126,23 +125,30 @@ PyTypeObject PolyObjectType = {
 
 
 
-#ifndef PyMODINIT_FUNC	/* declarations for DLL import/export */
-#define PyMODINIT_FUNC void
-#endif
-PyMODINIT_FUNC init_polyobject(void) 
+static struct PyModuleDef _polyobjectmodule = {
+    PyModuleDef_HEAD_INIT,
+    "_polyobject",
+    "C back-end for drawing a triangle lists in OpenGL.",
+    -1,
+    NULL
+};
+
+PyMODINIT_FUNC PyInit__polyobject(void)
 {
     PyObject* m;
 
     import_array()
 
-    m = Py_InitModule3("_polyobject", NULL, "C back-end for drawing a triangle lists in OpenGL.");
+    m = PyModule_Create(&_polyobjectmodule);
     if(m == NULL)
-      return;
-    
+      return NULL;
+
     PolyObjectType.tp_new = PyType_GenericNew;
     if (PyType_Ready(&PolyObjectType) < 0)
-        return;
+        return NULL;
 
     Py_INCREF(&PolyObjectType);
-    PyModule_AddObject(m, "_PolyObject", (PyObject *)(&PolyObjectType));    
+    PyModule_AddObject(m, "_PolyObject", (PyObject *)(&PolyObjectType));
+
+    return m;
 }

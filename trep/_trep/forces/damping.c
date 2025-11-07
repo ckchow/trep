@@ -36,7 +36,7 @@ static double f_dudu(DampingForce *self, Config *config, Input *u1, Input *u2) {
 static void dealloc(DampingForce *self)
 {
     Py_CLEAR(self->coefficients);
-    //((PyObject*)self)->ob_type->tp_free((PyObject*)self);
+    //Py_TYPE((PyObject*)self)->tp_free((PyObject*)self);
 }
 
 static int init(DampingForce *self, PyObject *args, PyObject *kwds)
@@ -64,8 +64,7 @@ static PyMemberDef members_list[] = {
 
 extern PyTypeObject ForceType;
 PyTypeObject DampingForceType = {
-    PyObject_HEAD_INIT(NULL)
-    0,                         /*ob_size*/
+    PyVarObject_HEAD_INIT(NULL, 0)
     "_trep._DampingForce",  /*tp_name*/
     sizeof(DampingForce),   /*tp_basicsize*/
     0,                         /*tp_itemsize*/
@@ -73,7 +72,7 @@ PyTypeObject DampingForceType = {
     0,                         /*tp_print*/
     0,                         /*tp_getattr*/
     0,                         /*tp_setattr*/
-    0,                         /*tp_compare*/
+    0,                         /*tp_reserved*/
     0,                         /*tp_repr*/
     0,                         /*tp_as_number*/
     0,                         /*tp_as_sequence*/

@@ -1,11 +1,11 @@
 import trep
 import multiprocessing
-import _trep
-from _trep import _MidpointVI
+from . import _trep
+from ._trep import _MidpointVI
 import numpy as np
 import numpy.linalg
 
-from util import dynamics_indexing_decorator
+from .util import dynamics_indexing_decorator
 
 Py_DEBUG = False
 try:
@@ -27,11 +27,11 @@ class MidpointVI(_MidpointVI):
         self._structure_updated()
 
         if num_threads is None and Py_DEBUG:
-            print """
+            print("""
             GMVI: Detected debug build, disabling multithreading by
             default.  Use gmvi._set_num_threads(num_threads) to enable
             multithreading.
-            """
+            """)
         else:
             if num_threads is None:
                 num_threads = multiprocessing.cpu_count()
@@ -49,13 +49,13 @@ class MidpointVI(_MidpointVI):
         self._Dh2 = np.zeros((self.nc, self.nq), np.double, 'C')
         self._f = np.zeros((self.nd+self.nc), np.double, 'C')
         self._Df = np.zeros((self.nd+self.nc, self.nd+self.nc), np.double, 'C')
-        self._Df_index = np.zeros((self.nd+self.nc,), np.int, 'C')
+        self._Df_index = np.zeros((self.nd+self.nc,), np.intp, 'C')
 
         self._DDh1T = np.zeros((self.nq, self.nq, self.nc), np.double, 'C')
         self._M2_lu = np.zeros((self.nd, self.nd), np.double, 'C')
-        self._M2_lu_index = np.zeros((self.nd,), np.int, 'C')
+        self._M2_lu_index = np.zeros((self.nd,), np.intp, 'C')
         self._proj_lu = np.zeros((self.nc, self.nc), np.double, 'C')
-        self._proj_lu_index = np.zeros((self.nc,), np.int, 'C')
+        self._proj_lu_index = np.zeros((self.nc,), np.intp, 'C')
 
         self._q2_dq1 = np.zeros((self.nq, self.nd), np.double, 'C')
         self._q2_dp1 = np.zeros((self.nd, self.nd), np.double, 'C')

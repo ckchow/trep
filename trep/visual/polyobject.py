@@ -48,7 +48,7 @@ class _PyPolyObject(object):
 try:
     from _polyobject import _PolyObject
 except:
-    print "C _polyobject not found.  Using Python implementation instead."
+    print("C _polyobject not found.  Using Python implementation instead.")
     _PolyObject = _PyPolyObject
 
 
@@ -57,7 +57,7 @@ class PolyObject(_PolyObject):
         super(PolyObject, self).__init__()
         
         self._vertices = np.zeros((0,3), dtype=np.double)
-        self._triangles = np.zeros((0,3), dtype=np.int)
+        self._triangles = np.zeros((0,3), dtype=np.intp)
         self._normals = None
 
         if vertices is not None:

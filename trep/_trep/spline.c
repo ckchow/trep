@@ -65,7 +65,7 @@ static void dealloc(Spline *self)
     Py_CLEAR(self->x_points);
     Py_CLEAR(self->y_points);
     Py_CLEAR(self->coeffs);
-    self->ob_type->tp_free((PyObject*)self);
+    Py_TYPE(self)->tp_free((PyObject*)self);
 }
 
 static int init(Spline *self, PyObject *args, PyObject *kwds)
@@ -118,8 +118,7 @@ static PyMemberDef members_list[] = {
 };
 
 PyTypeObject SplineType = {
-    PyObject_HEAD_INIT(NULL)
-    0,                         /*ob_size*/
+    PyVarObject_HEAD_INIT(NULL, 0)
     "_trep._Spline",           /*tp_name*/
     sizeof(Spline),            /*tp_basicsize*/
     0,                         /*tp_itemsize*/
@@ -127,7 +126,7 @@ PyTypeObject SplineType = {
     0,                         /*tp_print*/
     0,                         /*tp_getattr*/
     0,                         /*tp_setattr*/
-    0,                         /*tp_compare*/
+    0,                         /*tp_reserved*/
     0,                         /*tp_repr*/
     0,                         /*tp_as_number*/
     0,                         /*tp_as_sequence*/

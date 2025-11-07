@@ -230,7 +230,7 @@ static void dealloc(TapeMeasure *self)
     Py_CLEAR(self->system);
     Py_CLEAR(self->frames);
     Py_CLEAR(self->seg_table);
-    self->ob_type->tp_free((PyObject*)self);
+    Py_TYPE(self)->tp_free((PyObject*)self);
 }
 
 static int init(TapeMeasure *self, PyObject *args, PyObject *kwds)
@@ -364,8 +364,7 @@ static PyMemberDef members_list[] = {
 };
 
 PyTypeObject TapeMeasureType = {
-    PyObject_HEAD_INIT(NULL)
-    0,                         /*ob_size*/
+    PyVarObject_HEAD_INIT(NULL, 0)
     "_trep._TapeMeasure",    /*tp_name*/
     sizeof(TapeMeasure),     /*tp_basicsize*/
     0,                         /*tp_itemsize*/
@@ -373,7 +372,7 @@ PyTypeObject TapeMeasureType = {
     0,                         /*tp_print*/
     0,                         /*tp_getattr*/
     0,                         /*tp_setattr*/
-    0,                         /*tp_compare*/
+    0,                         /*tp_reserved*/
     0,                         /*tp_repr*/
     0,                         /*tp_as_number*/
     0,                         /*tp_as_sequence*/
